@@ -617,7 +617,7 @@ function wireInviteForm(view,id){
     const n=nome.value.trim();if(n.length<3){msg.textContent="Informe o nome completo.";return}
     const u=c.master?c.usuario:normUser(user.value);if(u.length<3){msg.textContent="O usuário precisa ter ao menos 3 letras ou números, sem espaços (ex.: joao.silva).";return}
     if(Object.values(S.perfis).some(p=>p.id!==id&&p.usuario===u)){msg.textContent=`O usuário "${u}" já existe. Escolha outro.`;return}
-    const senha=pw.value.trim();if((!id||senha)&&senha.length<6){msg.textContent="A senha precisa ter ao menos 6 caracteres.";return}
+    const senha=pw.value.trim();if((!id||senha)&&senha.length<8){msg.textContent="A senha precisa ter ao menos 8 caracteres.";return}
     const perms={};if(papel)PERMS.forEach(([k])=>perms[k]=f.querySelector("#i-"+k).checked);
     if(papel&&!Object.values(perms).some(Boolean)){msg.textContent="Marque ao menos uma área que a pessoa pode usar.";return}
     const btn=f.querySelector("#i-save");btn.disabled=true;
@@ -676,7 +676,7 @@ function delegView(view){
     const n=nome.value.trim();if(n.length<3){msg.textContent="Informe o nome completo.";return}
     const u=normUser(user.value);if(u.length<3){msg.textContent="O usuário precisa ter ao menos 3 letras ou números, sem espaços (ex.: joao.silva).";return}
     if(Object.values(S.perfis).some(c=>c.usuario===u)){msg.textContent=`O usuário "${u}" já existe. Escolha outro.`;return}
-    const senha=pw.value.trim();if(senha.length<6){msg.textContent="A senha precisa ter ao menos 6 caracteres.";return}
+    const senha=pw.value.trim();if(senha.length<8){msg.textContent="A senha precisa ter ao menos 8 caracteres.";return}
     const btn=f.querySelector("#dg-save");btn.disabled=true;
     try{await adminCall({acao:"criar",nome:n,departamento:f.querySelector("#dg-dep").value,cargo:f.querySelector("#dg-cargo").value.trim(),usuario:u,senha});
       S.newInvite={nome:n,usuario:u,senha,nova:true};await loadAll()}
